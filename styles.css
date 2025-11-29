@@ -1,0 +1,649 @@
+/* ===================================
+   VARIABLES CSS - Paleta de Colores
+   =================================== */
+:root {
+    /* Colores principales inspirados en MAC y talleres mecánicos */
+    --color-primary: #1a1a2e;        /* Azul oscuro profesional */
+    --color-primary-light: #16213e;  /* Azul oscuro claro */
+    --color-secondary: #FF6600;      /* Naranja vibrante (acción) */
+    --color-accent: #00cc44;         /* Verde WhatsApp */
+    --color-background: #0f0f1e;     /* Fondo oscuro */
+    --color-surface: #1e1e30;        /* Superficie elevada */
+    --color-text: #ffffff;           /* Texto principal */
+    --color-text-muted: #b0b0c8;     /* Texto secundario */
+    --color-border: #2a2a3e;         /* Bordes sutiles */
+    
+    /* Espaciado */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    
+    /* Tipografía */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-size-base: 16px;
+    --font-size-sm: 0.875rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 2rem;
+    --font-size-3xl: 2.5rem;
+    
+    /* Sombras */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    
+    /* Transiciones */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    
+    /* Border radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+}
+
+/* ===================================
+   RESET Y BASE
+   =================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: var(--font-size-base);
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ===================================
+   CONTAINER
+   =================================== */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-sm);
+}
+
+/* ===================================
+   HEADER STICKY
+   =================================== */
+.header {
+    position: sticky;
+    top: 0;
+    background: rgba(26, 26, 46, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-border);
+    z-index: 1000;
+    padding: var(--spacing-sm) 0;
+    box-shadow: var(--shadow-sm);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: var(--font-size-xl);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.logo-highlight {
+    color: var(--color-secondary);
+}
+
+.header-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.btn-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-normal);
+    cursor: pointer;
+}
+
+.btn-icon-whatsapp {
+    background: var(--color-accent);
+    color: white;
+}
+
+.btn-icon-whatsapp:hover {
+    background: #00b33c;
+    transform: scale(1.1);
+}
+
+.btn-icon-phone {
+    background: var(--color-secondary);
+    color: white;
+}
+
+.btn-icon-phone:hover {
+    background: #e55a00;
+    transform: scale(1.1);
+}
+
+/* ===================================
+   HERO SECTION
+   =================================== */
+.hero {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+    padding: var(--spacing-xl) 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(255, 102, 0, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.hero-image {
+    max-width: 400px;
+    margin: 0 auto var(--spacing-lg);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.hero h1 {
+    font-size: var(--font-size-3xl);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: var(--spacing-md);
+    background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero h2 {
+    font-size: var(--font-size-lg);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-lg);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-ctas {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* ===================================
+   BOTONES
+   =================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    padding: 1rem 2rem;
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-normal);
+    cursor: pointer;
+    border: none;
+    min-height: 56px;
+    box-shadow: var(--shadow-md);
+}
+
+.btn-whatsapp {
+    background: var(--color-accent);
+    color: white;
+}
+
+.btn-whatsapp:hover {
+    background: #00b33c;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-phone {
+    background: var(--color-secondary);
+    color: white;
+}
+
+.btn-phone:hover {
+    background: #e55a00;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-secondary {
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 2px solid var(--color-secondary);
+    padding: 0.75rem 1.5rem;
+    font-size: var(--font-size-base);
+    min-height: 48px;
+}
+
+.btn-secondary:hover {
+    background: var(--color-secondary);
+    transform: translateY(-2px);
+}
+
+/* ===================================
+   TRUST BAR
+   =================================== */
+.trust-bar {
+    background: var(--color-surface);
+    padding: var(--spacing-lg) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+}
+
+.trust-item {
+    text-align: center;
+    padding: var(--spacing-sm);
+}
+
+.trust-icon {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.trust-text {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+/* ===================================
+   SECCIONES GENERALES
+   =================================== */
+.services,
+.brands,
+.coverage,
+.advantages {
+    padding: var(--spacing-xl) 0;
+}
+
+.section-title {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    color: var(--color-text);
+}
+
+/* ===================================
+   SERVICIOS
+   =================================== */
+.services {
+    background: var(--color-background);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+}
+
+.service-card {
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    text-align: center;
+    transition: all var(--transition-normal);
+    border: 1px solid var(--color-border);
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-secondary);
+}
+
+.service-image {
+    margin-bottom: var(--spacing-md);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    background: var(--color-primary);
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.service-card h3 {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-secondary);
+}
+
+.service-card p {
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-md);
+    line-height: 1.6;
+}
+
+/* ===================================
+   MARCAS
+   =================================== */
+.brands {
+    background: var(--color-surface);
+}
+
+.brands-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+}
+
+.brand-item {
+    background: var(--color-primary);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    text-align: center;
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--color-secondary);
+    border: 2px solid var(--color-border);
+    transition: all var(--transition-normal);
+}
+
+.brand-item:hover {
+    border-color: var(--color-secondary);
+    transform: scale(1.05);
+}
+
+/* ===================================
+   COBERTURA
+   =================================== */
+.coverage {
+    background: var(--color-background);
+}
+
+.coverage-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    justify-content: center;
+}
+
+.badge {
+    background: var(--color-surface);
+    color: var(--color-text);
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: 50px;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    border: 1px solid var(--color-border);
+    transition: all var(--transition-fast);
+}
+
+.badge:hover {
+    background: var(--color-secondary);
+    border-color: var(--color-secondary);
+    transform: scale(1.05);
+}
+
+/* ===================================
+   VENTAJAS
+   =================================== */
+.advantages {
+    background: var(--color-surface);
+}
+
+.advantages-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+}
+
+.advantage-card {
+    background: var(--color-primary);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    border: 1px solid var(--color-border);
+    transition: all var(--transition-normal);
+}
+
+.advantage-card:hover {
+    border-color: var(--color-secondary);
+    transform: translateY(-5px);
+}
+
+.advantage-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.advantage-card h3 {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-secondary);
+}
+
+.advantage-card p {
+    color: var(--color-text-muted);
+    line-height: 1.6;
+}
+
+/* ===================================
+   FOOTER
+   =================================== */
+.footer {
+    background: var(--color-primary);
+    padding: var(--spacing-xl) 0 var(--spacing-lg);
+    border-top: 1px solid var(--color-border);
+}
+
+.footer-content {
+    text-align: center;
+}
+
+.footer-logo {
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    margin-bottom: var(--spacing-md);
+}
+
+.footer-contact {
+    margin-bottom: var(--spacing-md);
+}
+
+.footer-contact p {
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-text-muted);
+}
+
+.footer-contact a {
+    color: var(--color-secondary);
+    transition: color var(--transition-fast);
+}
+
+.footer-contact a:hover {
+    color: var(--color-accent);
+}
+
+.footer-copy {
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+/* ===================================
+   STICKY BOTTOM NAV (SOLO MÓVIL)
+   =================================== */
+.sticky-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    z-index: 1000;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.sticky-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: var(--spacing-md);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    min-height: 70px;
+    transition: all var(--transition-fast);
+}
+
+.sticky-btn-whatsapp {
+    background: var(--color-accent);
+    color: white;
+}
+
+.sticky-btn-whatsapp:active {
+    background: #00b33c;
+}
+
+.sticky-btn-phone {
+    background: var(--color-secondary);
+    color: white;
+}
+
+.sticky-btn-phone:active {
+    background: #e55a00;
+}
+
+/* ===================================
+   RESPONSIVE - TABLET
+   =================================== */
+@media (min-width: 768px) {
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+    
+    .hero-ctas {
+        flex-direction: row;
+        max-width: 600px;
+    }
+    
+    .trust-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .brands-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .advantages-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    /* Ocultar sticky nav en tablet y desktop */
+    .sticky-bottom-nav {
+        display: none;
+    }
+}
+
+/* ===================================
+   RESPONSIVE - DESKTOP
+   =================================== */
+@media (min-width: 1024px) {
+    .services-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .brands-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+    
+    .hero-image {
+        max-width: 500px;
+    }
+}
+
+/* ===================================
+   ANIMACIONES DE ENTRADA
+   =================================== */
+@media (prefers-reduced-motion: no-preference) {
+    .service-card,
+    .advantage-card,
+    .brand-item {
+        animation: fadeInUp 0.6s ease-out;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
